@@ -40,8 +40,3 @@ variable "enable_autoscaling" {
   type = bool
   description = "If set to true, enable  auto scaling"
 }
-
-variable "enable_autoscaling" {
-  type = bool
-  description = "Enable Auto Scaling"
-}
