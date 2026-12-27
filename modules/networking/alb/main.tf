@@ -2,7 +2,7 @@ resource "aws_lb" "example" {
   
   name = "terraform-asg-example"
   load_balancer_type = "application"
-  subnets = data.aws_subnets.default.ids
+  subnets = var.subnet_ids // data.aws_subnets.default.ids
   security_groups = [aws_security_group.alb.id]
 
 }
@@ -12,7 +12,7 @@ resource "aws_lb_target_group" "asg" {
   name = "terraform-asg-example"
   port = var.server_port
   protocol = "HTTP"
-  vpc_id = data.aws_vpc.default.id
+  vpc_id = var.vpc_id // data.aws_vpc.default.id
 
   health_check {
     path = "/"
