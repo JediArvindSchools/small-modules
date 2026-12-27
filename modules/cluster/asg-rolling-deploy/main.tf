@@ -33,14 +33,7 @@ resource "aws_launch_template" "example" {
   instance_type =var.instance_type
   vpc_security_group_ids = [aws_security_group.instance.id]
   key_name = "terraform_key_pair"
-  /*
-    user_data = base64encode( templatefile("${path.module}/user-data.sh", {
-
-        server_port = var.server_port   
-        db_address = data.terraform_remote_state.db.outputs.address
-        db_port = data.terraform_remote_state.db.outputs.port
-    }))
-  */
+  user_data = var.user_data
 
   lifecycle {
     create_before_destroy = true
@@ -55,14 +48,14 @@ resource "aws_autoscaling_group" "example" {
   max_size = var.max_size
   desired_capacity = 1
 
-  target_group_arns = [aws_lb_target_group.asg.arn]
+  target_group_arns = var.target_group_arns
   health_check_type = "ELB"
 
   launch_template {
     id = aws_launch_template.example.id
     version = "$Latest"
   }
-  vpc_zone_identifier = data.aws_subnets.default.ids
+  vpc_zone_identifier = var.subnet_ids
 
   tag {
 

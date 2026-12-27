@@ -1,3 +1,18 @@
+
+variable "subnet_ids" {
+
+  type = list(string)
+  description = "The Subnet IDs to deploy to "
+
+}
+
+variable "target_group_arns" {
+  type = list(string)
+  description = "The ARNs of the ELB  target group to which to register instances"
+  default = []
+
+}
+
 variable "server_port" {
   type = number
   description = "The Port the server will use for HTTP Requests"
@@ -37,6 +52,13 @@ variable "custom_tags" {
 
 
 variable "enable_autoscaling" {
+
   type = bool
   description = "If set to true, enable  auto scaling"
+
+}
+
+variable "user_data" {
+  type = string
+  description = "User Data String"
 }

@@ -4,6 +4,8 @@ variable "server_port" {
 }
 
 variable "environment" {
+  
   type = string
   description = "The name of the environment we're deploying to "
+
 }
