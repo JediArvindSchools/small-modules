@@ -14,7 +14,7 @@ output "alb_http_listener_arn" {
 }
 
 
-output "alb_security_group+id" {
+output "alb_security_group_id" {
   
   value = aws_security_group.alb.id
 }
