@@ -1,9 +1,8 @@
 
 variable "subnet_ids" {
-
-  type = list(string)
+  
   description = "The Subnet IDs to deploy to "
-
+  type = list(string)
 }
 
 variable "target_group_arns" {
@@ -11,6 +10,18 @@ variable "target_group_arns" {
   description = "The ARNs of the ELB  target group to which to register instances"
   default = []
 
+}
+
+variable "health_check_type" {
+  description = "The type of Health Check to Perform. Must  beeither EC2, ELB."
+  type = string
+  default = "EC2"
+}
+
+
+variable "user_data" {
+  type = string
+  description = "User Data String"
 }
 
 variable "server_port" {
@@ -58,7 +69,3 @@ variable "enable_autoscaling" {
 
 }
 
-variable "user_data" {
-  type = string
-  description = "User Data String"
-}

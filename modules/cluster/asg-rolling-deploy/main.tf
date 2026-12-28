@@ -43,19 +43,20 @@ resource "aws_launch_template" "example" {
 
 resource "aws_autoscaling_group" "example" {
 
-  name = "example-asg"
+  name =  var.cluster_name
   min_size = var.min_size
   max_size = var.max_size
   desired_capacity = 1
+  vpc_zone_identifier = var.subnet_ids
 
   target_group_arns = var.target_group_arns
-  health_check_type = "ELB"
+  health_check_type = var.health_check_type
 
   launch_template {
     id = aws_launch_template.example.id
     version = "$Latest"
   }
-  vpc_zone_identifier = var.subnet_ids
+  
 
   tag {
 

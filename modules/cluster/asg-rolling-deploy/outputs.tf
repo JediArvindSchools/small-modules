@@ -10,3 +10,7 @@ output "asg_name" {
   description = "The Auto sccaling group namer"
 }
 
+output "instance_security_group_id" {
+  value = aws_security_group.instance.id
+  description = "The ID of the ECE Instance  Security Group"
+}
