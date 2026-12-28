@@ -6,11 +6,6 @@ variable "server_port" {
 
 }
 
-variable "cluster_name" {
-  type = string 
-  description = "Name of Asg cluster "
-}
-
 variable "alb_name" {
 description = "The name to use for this ALB"
 type = string
